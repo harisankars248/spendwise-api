@@ -4,7 +4,7 @@ The backend for **SpendWise**, a personal expense and budget tracker. It will ow
 
 SpendWise helps people record and understand their money, control spending, plan budgets and reach savings goals. It gives no personalised investment advice.
 
-> **Status: not built yet.** This repository holds this README only. There is no application code, database, migration or configuration.
+> **Status: not built yet.** The folder structure and an empty application entry point exist ([ARCHITECTURE.md](ARCHITECTURE.md)). There are no routes, business logic, database, migration or dependency list, so it cannot run yet.
 
 ## Technology
 
@@ -69,11 +69,14 @@ app/
   ai/              provider interfaces, prompts, validators
   jobs/            scheduled catch-up and purge commands
   exceptions/      domain errors and HTTP mapping
+  middleware/      version check, request id, rate limits
+  integrations/    storage, email and deletion ledger adapters
+  public/          privacy, support and deletion request pages
 alembic/           migrations
-tests/             unit and integration tests
+tests/             unit, integration and API tests
 ```
 
-None of these exists yet.
+These folders exist and are otherwise empty. `alembic/` holds only `versions/`.
 
 ## Setup and development
 
@@ -128,7 +131,7 @@ ruff format --check .
 mypy app
 ```
 
-The configuration settings will be documented when `.env.example` is added.
+The planned settings are listed in [.env.example](.env.example); nothing reads them yet.
 
 ## Database and migrations
 
@@ -170,14 +173,16 @@ Proposed conventions:
 | Product requirements and financial formulas | Written; formulas approved |
 | Specifications for epics 001 to 008 | Approved, except stories waiting on outside decisions |
 | Specifications for epics 009 to 024 | Pending approval |
-| Architecture decisions for the backend | Proposed |
+| Python, FastAPI and PostgreSQL | Approved |
+| Other backend architecture decisions | Proposed |
 | Technical design | Not started |
-| Application code | Not started |
+| Folder structure and entry point | Created |
+| Business functionality | Not started |
 
 ## Upcoming work
 
 1. **Design** for the project foundation, including approval of the proposed technologies.
-2. Project scaffolding, local PostgreSQL, first migration, tests and CI.
+2. Dependency files, local PostgreSQL, first migration, tests and CI.
 3. Registration, sign-in and profile.
 4. Accounts, categories, income, expenses and transfers.
 5. Budgets, goals, bills and Safe-to-Spend, then reports, export and deletion, and the assistant.
